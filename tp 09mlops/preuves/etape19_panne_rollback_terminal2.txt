@@ -1,0 +1,38 @@
+﻿PS> kubectl set image deployment/fraude-api api=fraude-api:2.1
+deployment.apps/fraude-api image updated
+PS> kubectl rollout status deployment/fraude-api --timeout=40s
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS      AGE
+client                        1/1     Running   0             48s
+fraude-api-5646748c6d-6zrtj   1/1     Running   0             106s
+fraude-api-5646748c6d-xc9vt   1/1     Running   0             117s
+fraude-api-5d84bf5589-pp9cc   0/1     Error     2 (36s ago)   41s
+PS> kubectl logs fraude-api-5d84bf5589-pp9cc | Select-Object -Last 4
+  File "/usr/local/lib/python3.12/site-packages/joblib/numpy_pickle.py", line 741, in load
+    with open(filename, "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'models/modele.pkl'
+PS> kubectl rollout undo deployment/fraude-api
+Warning: resource deployments/fraude-api was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/fraude-api rolled back
+PS> kubectl rollout status deployment/fraude-api
+deployment "fraude-api" successfully rolled out
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-5646748c6d-6zrtj   1/1     Running   0          117s
+fraude-api-5646748c6d-xc9vt   1/1     Running   0          2m8s
+PS> kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+3         <none>
+4         <none>
+
+PS> kubectl get deployment fraude-api -o jsonpath={..image}
+fraude-api:2.0
+
+Remise du bon code : VERSION = "1.0" et models/model.pkl
+VERSION = "1.0"                                      # version du service
+modele = joblib.load("models/model.pkl")             # charge une seule fois, au demarrage

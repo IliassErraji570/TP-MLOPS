@@ -1,0 +1,9 @@
+﻿Flask v1 :
+benali  montant=1800  -> Fraude probable : probabilite 0.8899
+moins5  montant=-5    -> Transaction normale : probabilite 0.0011
+abc     montant=abc   -> Tous les champs doivent etre des nombres.
+
+Flask v2 :
+benali  montant=1800  -> Fraude probable : probabilite 0.8899
+moins5  montant=-5    -> Valeur hors bornes : montant
+abc     montant=abc   -> Tous les champs doivent etre des nombres.

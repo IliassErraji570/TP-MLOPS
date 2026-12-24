@@ -1,0 +1,18 @@
+﻿=== Terminal 1 (brouillon) : extrait ===
+2026-12-07 22:58:39,185 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-07 22:59:14,514 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+INFO:     127.0.0.1:56321 - "POST /v1/predict HTTP/1.1" 200 OK
+lignes du journal contenant la cle 'admin' et le dossier client : 112
+
+=== Terminal 2 (version securisee) : extrait ===
+2026-12-07 22:58:36,806 INFO prediction id=425a1874 version=1.0.0 proba=0.8899 duree_ms=49.6
+INFO:     127.0.0.1:56639 - "POST /v1/predict HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52655 - "POST /v1/predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:55868 - "POST /v1/predict HTTP/1.1" 429 Too Many Requests
+
+=== Comptage des codes, version securisee ===
+HTTP 200 : 57
+HTTP 401 : 14
+HTTP 422 : 7
+HTTP 429 : 48
+lignes contenant la cle ou les donnees client : 0

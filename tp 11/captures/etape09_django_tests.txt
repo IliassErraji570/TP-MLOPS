@@ -1,0 +1,25 @@
+﻿benali     -> Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 41b959e4
+moins5_nav -> (navigateur) Value must be greater than or equal to 0.01.
+moins5_serveur -> Assurez-vous que cette valeur est supérieure ou égale à 0.01.
+dossier2   -> Transaction normale : probabilite 0,0 - modele 1.0.0, reference f70c538b
+dossier3   -> Fraude probable : probabilite 1,0 - modele 1.0.0, reference f4d3f89f
+api_arretee -> Service de prediction indisponible, reessayez plus tard.
+--- administration (http://localhost:8080/admin/fraude/verification/)
+DATE
+MONTANT
+ANCIENNETE
+FREQ 24H
+NUIT
+PROBABILITE
+FRAUDE
+ID REQUETE
+	24 décembre 2026 21:22	12000,0	2	15		1,0		f4d3f89f
+	24 décembre 2026 21:22	250,0	84	1		0,0		f70c538b
+	24 décembre 2026 21:22	1800,0	30	4		0,8899		41b959e4
+--- terminal 1 (journal de l'API pendant les tests)
+
+2026-12-24 21:22:36,332 INFO prediction id=41b959e4 version=1.0.0 proba=0.8899 duree_ms=34.3
+2026-12-24 21:22:39,023 INFO prediction id=f70c538b version=1.0.0 proba=0.0000 duree_ms=19.0
+2026-12-24 21:22:41,289 INFO prediction id=f4d3f89f version=1.0.0 proba=1.0000 duree_ms=19.3
+
+

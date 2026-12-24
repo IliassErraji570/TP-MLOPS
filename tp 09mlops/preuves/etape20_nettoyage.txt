@@ -1,0 +1,27 @@
+﻿PS> kubectl delete -f k8s/
+deployment.apps "fraude-api" deleted from default namespace
+service "fraude-api" deleted from default namespace
+PS> kind delete cluster --name tp-mlops
+Deleting cluster "tp-mlops" ...
+Deleted nodes: ["tp-mlops-control-plane"]
+PS> docker rmi fraude-api:2.0 fraude-api:2.1
+Untagged: fraude-api:2.0
+Deleted: sha256:0f52a4fe6289f2144792734c4c27d4841a722640f9907141fdb2786688d89695
+Untagged: fraude-api:2.1
+Deleted: sha256:f43e7e6456abe1b7279d6b88e36c000f7ffe30b3d475716f037d8081d4c7c881
+PS> Remove-Item fraude-api-1.0.tar
+tar present : False
+--- verification ---
+PS> kind get clusters
+No kind clusters found.
+PS> docker images fraude-api
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   872309d6d90b        691MB          157MB        
+PS> docker ps -a (etat des conteneurs restants)
+customer-churn-ai-dashboard-1  Up About an hour (healthy)
+customer-churn-ai-api-1  Up About an hour (healthy)
+customer-churn-ai-migrate-1  Exited (0) 2 days ago
+customer-churn-ai-db-1  Up About an hour (healthy)
+churn_frontend  Up About an hour
+churn_api  Up About an hour (healthy)
+churn_postgres  Up About an hour (healthy)

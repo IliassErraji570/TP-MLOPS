@@ -1,0 +1,20 @@
+﻿preparation:
+  test_size: 0.25
+  random_state: 42
+  brut_file: "data/brut/ref-des-medicaments-cnops-2014.csv"
+entrainement:
+  algorithme: "gradient_boosting"
+  hyperparametres:
+    logistic: {max_iter: 500}
+    knn: {n_neighbors: 7}
+    decision_tree: {max_depth: 10}
+    gradient_boosting: {n_estimators: 150, max_depth: 5, learning_rate: 0.1}
+    svc: {C: 1.0, kernel: "rbf"}
+    naive_bayes: {}
+validation:
+  seuil_f1: 0.75
+mlflow:
+  tracking_uri: "http://127.0.0.1:5000"
+  exp_exploration: "medicaments-exploration"
+  exp_pipeline: "medicaments-pipeline"
+  model_name: "medicament-generique"

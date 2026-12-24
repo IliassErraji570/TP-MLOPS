@@ -1,0 +1,9 @@
+$ ls -A
+.dockerignore
+Dockerfile
+api
+appel.py
+models
+requirements.txt
+$ grep CMD Dockerfile
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]

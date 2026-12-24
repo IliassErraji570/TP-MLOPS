@@ -1,0 +1,15 @@
+﻿PS> python attaques/provoquer_erreur.py http://localhost:8101/v1/predict admin
+HTTP 500 - 5782 caracteres de reponse
+chemin et ligne du code : File "C:\Users\DELL\OneDrive\Desktop\tp mlflow\tp 10\tp10-api\api\brouillon.py", line 18, in predict
+instruction fautive     : p = float(modele.predict_proba(X)[0, 1])
+bibliotheques visibles  : anyio, fastapi, pandas, sklearn, starlette
+derniere ligne          : ValueError: could not convert string to float: 'abc'
+PS> python attaques/provoquer_erreur.py https://localhost:8443/v1/predict $CLE
+HTTP 422 - 151 caracteres de reponse
+reponse                 : {"detail":[{"type":"float_parsing","loc":["body","montant"],"msg":"Input should be a valid number, unable to parse string as a number","input":"abc"}]
+
+PS> (Get-Content api\brouillon.py) -replace 'debug=True', 'debug=False' | Set-Content -Encoding ascii api\brouillon.py
+(brouillon relance)
+PS> python attaques/provoquer_erreur.py http://localhost:8101/v1/predict admin
+HTTP 500 - 21 caracteres de reponse
+reponse                 : Internal Server Error

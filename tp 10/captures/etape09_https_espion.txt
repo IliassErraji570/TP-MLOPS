@@ -1,0 +1,29 @@
+﻿=== terminal 3 ===
+PS> python appel.py POST http://localhost:9001/v1/predict --cle admin
+200 OK
+{"fraude":true,"probabilite":0.8899}
+PS> python appel.py POST https://localhost:9443/v1/predict --cle $CLE
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"b3e66f35"}
+=== terminal 4 : espion devant le brouillon (HTTP) ===
+espion en ecoute sur 9001, relaie vers 8101
+--- client -> serveur : 287 octets ---
+POST /v1/predict HTTP/1.1
+Host: localhost:9001
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+X-API-Key: admin
+Content-Length: 61
+Content-Type: application/json
+
+{"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}
+=== terminal 4 : espion devant la version securisee (HTTPS) ===
+espion en ecoute sur 9443, relaie vers 8443
+--- client -> serveur : 517 octets ---
+16 03 01 02 00 01 00 01 fc 03 03 81 c5 28 c0 dd 39 7b 52 ac c3 8d 1d 0b ...
+--- client -> serveur : 80 octets ---
+14 03 03 00 01 01 17 03 03 00 45 4e 10 66 a8 a8 81 c4 bc 9b 53 43 09 6d ...
+--- client -> serveur : 369 octets ---
+17 03 03 01 19 b7 d9 83 0c 8e b1 7c 20 e9 53 21 3c f2 52 5f bf be 5b b1 ...

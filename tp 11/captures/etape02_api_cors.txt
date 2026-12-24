@@ -1,0 +1,19 @@
+$ python appel.py GET http://localhost:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+$ python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"d53b3f29"}
+$ python verifier_cors.py
+http://localhost:8081    -> 200  autorisee
+http://localhost:8082    -> 200  autorisee
+http://localhost:9999    -> 400  REFUSEE
+--- terminal 1 (journal API)
+INFO:     Loading environment from '.env'
+2026-12-24 21:16:57,011 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [15516]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-24 21:17:02,811 INFO prediction id=d8bd0915 version=1.0.0 proba=0.8899 duree_ms=80.6
+2026-12-24 21:17:22,644 INFO prediction id=d53b3f29 version=1.0.0 proba=0.8899 duree_ms=18.8

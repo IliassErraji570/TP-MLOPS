@@ -1,0 +1,7 @@
+﻿PS> (Get-Content api\main.py) -replace 'VERSION = "2.0"', 'VERSION = "2.1"' -replace 'model.pkl', 'modele.pkl' | Set-Content -Encoding ascii api\main.py
+VERSION = "2.1"                                      # version du service
+modele = joblib.load("models/modele.pkl")             # charge une seule fois, au demarrage
+PS> docker build -t fraude-api:2.1 .
+Duree build 2.1 : 2.0 s
+PS> kind load docker-image fraude-api:2.1 --name tp-mlops
+Image: "fraude-api:2.1" with ID "sha256:f43e7e6456abe1b7279d6b88e36c000f7ffe30b3d475716f037d8081d4c7c881" not yet present on node "tp-mlops-control-plane", loading...

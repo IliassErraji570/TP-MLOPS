@@ -1,0 +1,59 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+At line:1 char:442
++ ... TEXITCODE"; docker build -t fraude-api:securisee . *> "$cap\build_sec ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 450B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 121B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM 
+docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 
+0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 196B done
+#5 DONE 0.0s
+
+#6 [4/7] RUN pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+
+#7 [5/7] COPY api/ ./api/
+#7 CACHED
+
+#8 [2/7] WORKDIR /app
+#8 CACHED
+
+#9 [3/7] COPY requirements.txt .
+#9 CACHED
+
+#10 [6/7] COPY models/ ./models/
+#10 CACHED
+
+#11 [7/7] RUN useradd --create-home app
+#11 DONE 0.8s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:b9b626f415acb4c1b8fd5d73c3e1688b182966abacf969e8504d1162bffc6527 0.0s done
+#12 exporting config sha256:3f57d95730b6dd29cc9b77bb113f594ec2e8142a8a3e77e3d5fd84425338d8ac 0.0s done
+#12 exporting attestation manifest sha256:bb423720b4d18ad1ac71842aa3fe96afb9320b05b3dc3c49c9d525032d90b506 0.0s done
+#12 exporting manifest list sha256:23866f9782e47912f05507e5115b7bc9d3aa9e9abee51ea7d9db555b4ad0e631 0.0s done
+#12 naming to docker.io/library/fraude-api:securisee done
+#12 unpacking to docker.io/library/fraude-api:securisee
+#12 unpacking to docker.io/library/fraude-api:securisee 0.0s done
+#12 DONE 0.3s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/nqoyaz98hd4x9tzcxvitdsjst

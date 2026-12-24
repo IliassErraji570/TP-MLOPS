@@ -1,0 +1,23 @@
+stages:
+  prepare:
+    cmd: python src/data.py
+    deps:
+      - data/brut/medicaments.csv
+      - src/data.py
+    outs:
+      - data/prepare/
+  train:
+    cmd: python src/pipeline.py
+    deps:
+      - data/prepare/
+      - src/pipeline.py
+      - params.yaml
+    params:
+      - decoupage.test_size
+      - decoupage.random_state
+      - seuil
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    outs:
+      - models/model.pkl

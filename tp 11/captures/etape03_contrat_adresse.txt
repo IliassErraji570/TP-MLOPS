@@ -1,0 +1,19 @@
+$ ipconfig | findstr IPv4
+   IPv4 Address. . . . . . . . . . . : 192.168.100.44
+   IPv4 Address. . . . . . . . . . . : 172.22.48.1
+   IPv4 Address. . . . . . . . . . . : 172.24.144.1
+(192.168.100.44 = carte wifi du poste ; 172.x = cartes virtuelles WSL/Hyper-V)
+$ python appel.py GET http://192.168.100.44:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+--- contrat (http://localhost:8000/openapi.json)
+Transaction {"montant": {"type": "number", "maximum": 1000000.0, "exclusiveMinimum": 0.0, "title": "Montant", "description": "montant en MAD"}, "anciennete": {"type": "integer", "maximum": 600.0, "minimum": 0.0, "title": "Anciennete", "description": "anciennete du compte, en mois"}, "freq_24h": {"type": "integer", "maximum": 500.0, "minimum": 0.0, "title": "Freq 24H", "description": "operations sur les 24 dernieres heures"}, "nuit": {"type": "integer", "maximum": 1.0, "minimum": 0.0, "title": "Nuit", "description": "1 si l'operation a lieu la nuit"}}
+Prediction {"fraude": {"type": "boolean", "title": "Fraude"}, "probabilite": {"type": "number", "title": "Probabilite"}, "version_modele": {"type": "string", "title": "Version Modele"}, "id_requete": {"type": "string", "title": "Id Requete"}}
+codes documentes /v1/predict : ['200', '422']
+--- codes reels
+$ python appel.py POST http://localhost:8000/v1/predict --cle mauvaise
+401 Unauthorized
+{"detail":"cle d'API absente ou invalide"}
+$ python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11 montant=-5
+422 Unprocessable Entity
+{"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":-5,"ctx":{"gt":0.0}}]}

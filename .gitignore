@@ -1,0 +1,43 @@
+# Environnements Python
+venv/
+.venv/
+env/
+*-env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node / Expo / Flutter
+node_modules/
+.expo/
+dist/
+build/
+.dart_tool/
+
+# Secrets : jamais dans le depot
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+certs/
+.claude/settings.local.json
+
+# Suivi MLflow / DVC (regenerables, lourds)
+mlruns/
+mlartifacts/
+.dvc/cache/
+.dvc/tmp/
+
+# Bases locales
+db.sqlite3
+*.sqlite
+*.db
+
+# Systeme
+Thumbs.db
+desktop.ini
+.DS_Store

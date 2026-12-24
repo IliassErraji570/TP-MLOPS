@@ -1,0 +1,16 @@
+﻿PS> python tests/charge.py http://127.0.0.1:8100/v1/predict 400 20   # 1 processus
+400 requetes, 20 clients : 36 req/s, mediane 541.3 ms, p95 621.8 ms
+PS> uvicorn api.main:app --port 8100 --workers 2
+PS> python tests/charge.py http://127.0.0.1:8100/v1/predict 400 20   # 2 processus
+400 requetes, 20 clients : 63 req/s, mediane 319.9 ms, p95 488.2 ms
+
+--- terminal 1 ---
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     Started parent process [1504]
+INFO:     Started server process [37780]
+INFO:     Started server process [38440]
+INFO:     Waiting for application startup.
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Application startup complete.
+2026-12-07 21:20:29,121 INFO prediction id=793d0334 version=1.0.0 proba=0.8899 duree_ms=178.5

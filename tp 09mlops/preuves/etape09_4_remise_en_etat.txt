@@ -1,0 +1,12 @@
+﻿Retrait des 2 lignes '# modification' :
+main.py identique a l'original : False
+Dockerfile.mauvais supprime : True
+PS> docker rmi fraude-api:1.1 fraude-api:mauvais
+Untagged: fraude-api:1.1
+Deleted: sha256:d67643157a7a4ecbfaaf547dc492dae6d2360132d3514cd64e518f0d8c20e853
+Untagged: fraude-api:mauvais
+Deleted: sha256:cdefc3ccaf79d707b7518d03bf885a3f7ae6db0a2128fdd200e61b1038583692
+PS> docker images fraude-api
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   872309d6d90b        691MB          157MB        
+Note : difference de hash due uniquement aux fins de ligne (LF -> CRLF apres Get-Content/Set-Content) ; 22 lignes identiques au code de l'etape 3, aucune ligne '# modification' restante.

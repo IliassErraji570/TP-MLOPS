@@ -1,0 +1,10 @@
+﻿NB : terminal 1 = conteneur 'tp09-portforward' (kubectl sur le reseau kind), port hote 8081 (8080 occupe par customer-churn-ai-api-1)
+PS> kubectl port-forward service/fraude-api 8081:80
+a8ea63d98a3a17067bee81dee5b61d0d30aa3842b8e95b761df3a6657ce6985e
+PS> Invoke-RestMethod http://localhost:8081/health
+{"statut":"ok","version":"1.0","hote":"fraude-api-7b597b698c-59jvm"}
+PS> Invoke-RestMethod -Method Post -Uri http://localhost:8081/predict ...
+{"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"fraude-api-7b597b698c-59jvm"}
+--- sortie du terminal 1 (docker logs tp09-portforward) ---
+Forwarding from 0.0.0.0:8081 -> 8000
+Handling connection for 8081

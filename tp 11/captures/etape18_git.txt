@@ -1,0 +1,12 @@
+$ git init
+depot initialise
+$ git add README.md .gitignore bilan-tp11.md muet.py api web_flask web_django app_fraude app_mobile
+fatal: pathspec 'app_fraude' did not match any files
+$ git status --short | grep -E 'env|sqlite'     # ne doit RIEN afficher
+(fin : 0 ligne)
+$ git status --short | wc -l
+47
+$ git check-ignore -v api/.env web_django/db.sqlite3 app_mobile/node_modules
+.gitignore:1:api/.env	api/.env
+.gitignore:2:db.sqlite3	web_django/db.sqlite3
+app_mobile/.gitignore:4:node_modules/	app_mobile/node_modules

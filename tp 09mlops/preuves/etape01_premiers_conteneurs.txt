@@ -1,0 +1,37 @@
+﻿PS> python --version
+Python 3.12.3
+PS> docker run --rm python:3.12-slim python --version
+Python 3.12.16
+PS> docker run --rm python:3.12-slim python -c "print('Bonjour depuis un conteneur')"
+Bonjour depuis un conteneur
+PS> docker run --name essai python:3.12-slim python --version
+Python 3.12.16
+PS> docker ps
+CONTAINER ID   IMAGE                                COMMAND                  CREATED       STATUS                       PORTS                                         NAMES
+e24a1c63f6f3   2e738db42501                         "streamlit run app/d…"   2 days ago    Up About an hour (healthy)   127.0.0.1:8502->8501/tcp                      customer-churn-ai-dashboard-1
+51a91bcba2e7   2e738db42501                         "uvicorn app.api.mai…"   2 days ago    Up About an hour (healthy)   127.0.0.1:8080->8000/tcp                      customer-churn-ai-api-1
+6b8ee23d54ff   postgres:18.7                        "docker-entrypoint.s…"   2 days ago    Up About an hour (healthy)   5432/tcp                                      customer-churn-ai-db-1
+4015ab24f953   customer-churn-prediction-frontend   "streamlit run app/f…"   2 weeks ago   Up About an hour             0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp   churn_frontend
+068ed398f2ed   customer-churn-prediction-api        "sh -c 'python main.…"   2 weeks ago   Up About an hour (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   churn_api
+096fdd21f172   postgres:15-alpine                   "docker-entrypoint.s…"   2 weeks ago   Up About an hour (healthy)   5432/tcp                                      churn_postgres
+PS> docker ps -a
+CONTAINER ID   IMAGE                                COMMAND                  CREATED        STATUS                              PORTS                                         NAMES
+da2125507b10   python:3.12-slim                     "python --version"       1 second ago   Exited (0) Less than a second ago                                                 essai
+e24a1c63f6f3   2e738db42501                         "streamlit run app/d…"   2 days ago     Up About an hour (healthy)          127.0.0.1:8502->8501/tcp                      customer-churn-ai-dashboard-1
+51a91bcba2e7   2e738db42501                         "uvicorn app.api.mai…"   2 days ago     Up About an hour (healthy)          127.0.0.1:8080->8000/tcp                      customer-churn-ai-api-1
+d56c0da72c43   2e738db42501                         "alembic upgrade head"   2 days ago     Exited (0) 2 days ago                                                             customer-churn-ai-migrate-1
+6b8ee23d54ff   postgres:18.7                        "docker-entrypoint.s…"   2 days ago     Up About an hour (healthy)          5432/tcp                                      customer-churn-ai-db-1
+4015ab24f953   customer-churn-prediction-frontend   "streamlit run app/f…"   2 weeks ago    Up About an hour                    0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp   churn_frontend
+068ed398f2ed   customer-churn-prediction-api        "sh -c 'python main.…"   2 weeks ago    Up About an hour (healthy)          0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   churn_api
+096fdd21f172   postgres:15-alpine                   "docker-entrypoint.s…"   2 weeks ago    Up About an hour (healthy)          5432/tcp                                      churn_postgres
+PS> docker rm essai
+essai
+PS> docker images
+IMAGE                                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+customer-churn-ai:latest                    2ce814967690       1.26GB          290MB        
+customer-churn-ai:test                      9c8a1bd615a8       1.26GB          290MB        
+customer-churn-prediction-api:latest        3bdec31422a1       2.48GB          577MB   U    
+customer-churn-prediction-frontend:latest   d98c8f364ef8       2.48GB          577MB   U    
+postgres:15-alpine                          e18480a22d6e        417MB          116MB   U    
+postgres:18.7                               64c8b0d31e4a        676MB          175MB   U    
+python:3.12-slim                            5b5fe805d367        179MB         45.4MB        

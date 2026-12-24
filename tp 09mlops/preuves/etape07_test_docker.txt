@@ -1,0 +1,29 @@
+﻿NB : port hote 8001 au lieu de 8000 (8000 occupe par le conteneur churn_api)
+PS> docker run -d --name fraude -p 8001:8000 fraude-api:1.0
+9ced73e7486314c219040626eda041ff25d3eddab347c6db4fea2551319b2056
+PS> docker ps --filter name=^fraude$
+CONTAINER ID   IMAGE            COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+9ced73e74863   fraude-api:1.0   "uvicorn api.main:ap…"   5 seconds ago   Up 4 seconds   0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp   fraude
+PS> Invoke-RestMethod http://localhost:8001/health
+
+statut version hote        
+------ ------- ----        
+ok     1.0     9ced73e74863
+
+
+
+PS> Invoke-RestMethod -Method Post -Uri http://localhost:8001/predict -ContentType application/json -Body {"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}
+
+fraude probabilite version hote        
+------ ----------- ------- ----        
+  True      0.8899 1.0     9ced73e74863
+
+
+
+PS> requete incomplete (sans nuit) -> code HTTP
+422
+PS> GET /docs (page Swagger) -> code HTTP
+200
+PS> GET /openapi.json -> chemins
+/health
+/predict

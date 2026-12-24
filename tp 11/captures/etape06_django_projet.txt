@@ -1,0 +1,9 @@
+$ pip install django
+Successfully installed asgiref-3.14.0 django-6.1.4 sqlparse-0.6.1
+$ mkdir web_django ; cd web_django
+$ django-admin startproject banque .
+$ python manage.py startapp fraude
+$ ls
+banque
+fraude
+manage.py

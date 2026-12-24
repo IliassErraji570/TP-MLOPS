@@ -1,0 +1,35 @@
+﻿PS> docker logs fraude
+INFO:     172.17.0.1:56700 - "GET /health HTTP/1.1" 200 OK
+INFO:     Started server process [1]
+INFO:     172.17.0.1:56700 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:56700 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:56700 - "GET /docs HTTP/1.1" 200 OK
+INFO:     172.17.0.1:56700 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+PS> docker exec fraude python -c "import sklearn; print(sklearn.__version__)"
+1.9.1
+PS> docker exec fraude ls /app /app/models
+/app:
+api
+models
+requirements.txt
+
+/app/models:
+model.pkl
+PS> docker stats --no-stream fraude
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+9ced73e74863   fraude    0.14%     140.1MiB / 11.57GiB   1.18%     3.3kB / 4.76kB   221kB / 1.54MB   24
+PS> docker stop fraude
+fraude
+PS> docker ps -a --filter name=^fraude$
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS                              PORTS     NAMES
+9ced73e74863   fraude-api:1.0   "uvicorn api.main:ap…"   18 seconds ago   Exited (0) Less than a second ago             fraude
+PS> docker rm fraude
+fraude
+PS> docker ps -a --filter name=^fraude$
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+PS> docker images fraude-api
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   872309d6d90b        691MB          157MB        

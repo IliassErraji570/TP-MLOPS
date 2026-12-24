@@ -1,0 +1,3 @@
+INFO:     127.0.0.1:62012 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:62014 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:62016 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request

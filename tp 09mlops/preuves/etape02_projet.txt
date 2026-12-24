@@ -1,0 +1,11 @@
+﻿PS> python -c "import sklearn; print(sklearn.__version__)"
+1.9.1
+PS> New-Item -ItemType Directory -Force fraude-api\api, fraude-api\models
+C:\Users\DELL\OneDrive\Desktop\tp mlflow\tp 09mlops\fraude-api\api
+C:\Users\DELL\OneDrive\Desktop\tp mlflow\tp 09mlops\fraude-api\models
+(model.pkl deja copie depuis tp 08 - hash identique verifie)
+SHA256 original : 107C9318A2D50C42B1001570717822139C6C9629A763AE2F2DED9B6D8A49054B
+SHA256 copie    : 107C9318A2D50C42B1001570717822139C6C9629A763AE2F2DED9B6D8A49054B
+PS> controle local de la probabilite (hors Docker)
+RandomForestClassifier ['montant' 'anciennete' 'freq_24h' 'nuit']
+0.8899

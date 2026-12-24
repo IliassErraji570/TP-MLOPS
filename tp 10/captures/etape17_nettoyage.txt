@@ -1,0 +1,6 @@
+﻿PS> docker rm -f mauvais securisee
+mauvais
+securisee
+PS> docker rmi fraude-api:mauvais
+Untagged: fraude-api:mauvais
+Deleted: sha256:74c8844acfcb94b21f7bd6f56af5d82f763232bbcf0bee9a5cc4251793106ec5

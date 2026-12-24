@@ -1,0 +1,14 @@
+﻿PS> docker images fraude-api:1.0
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   872309d6d90b        691MB          157MB        
+PS> docker save -o fraude-api-1.0.tar fraude-api:1.0
+PS> (Get-Item fraude-api-1.0.tar).Length / 1MB
+149.9521484375
+PS> docker rmi fraude-api:1.0
+Untagged: fraude-api:1.0
+Deleted: sha256:872309d6d90b20d47682fa5f7233e1def5856af58dcc9243d5d2027e789eadf6
+PS> docker load -i fraude-api-1.0.tar
+Loaded image: fraude-api:1.0
+PS> docker images fraude-api:1.0
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+fraude-api:1.0   872309d6d90b        691MB          157MB        

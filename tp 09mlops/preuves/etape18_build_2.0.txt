@@ -1,0 +1,8 @@
+﻿PS> (Get-Content api\main.py) -replace 'VERSION = "1.0"', 'VERSION = "2.0"' | Set-Content -Encoding ascii api\main.py
+VERSION = "2.0"                                      # version du service
+PS> docker build -t fraude-api:2.0 .
+Duree build 2.0 : 1.9 s
+PS> kind load docker-image fraude-api:2.0 --name tp-mlops
+Image: "fraude-api:2.0" with ID "sha256:0f52a4fe6289f2144792734c4c27d4841a722640f9907141fdb2786688d89695" not yet present on node "tp-mlops-control-plane", loading...
+docker.io/library/fraude-api                    1.0                  95324f267fc23       157MB
+docker.io/library/fraude-api                    2.0                  1cc8587d919d2       157MB

@@ -1,0 +1,6 @@
+decoupage:
+  test_size: 0.25
+  random_state: 42
+train:
+  algo: hgb
+seuil: 0.75

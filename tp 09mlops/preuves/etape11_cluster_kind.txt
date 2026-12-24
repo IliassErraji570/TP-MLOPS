@@ -1,0 +1,28 @@
+﻿PS> kind create cluster --name tp-mlops
+Duree creation cluster : 223.3 s
+PS> kubectl config current-context
+kind-tp-mlops
+PS> kubectl get nodes
+E1207 20:13:34.202091   19112 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:63526/api?timeout=32s\": tls: failed to verify certificate: x509: certificate signed by unknown authority"
+E1207 20:13:34.214279   19112 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:63526/api?timeout=32s\": tls: failed to verify certificate: x509: certificate signed by unknown authority"
+E1207 20:13:34.224719   19112 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:63526/api?timeout=32s\": tls: failed to verify certificate: x509: certificate signed by unknown authority"
+E1207 20:13:34.235291   19112 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:63526/api?timeout=32s\": tls: failed to verify certificate: x509: certificate signed by unknown authority"
+E1207 20:13:34.245307   19112 memcache.go:265] "Unhandled Error" err="couldn't get current server API group list: Get \"https://127.0.0.1:63526/api?timeout=32s\": tls: failed to verify certificate: x509: certificate signed by unknown authority"
+Unable to connect to the server: tls: failed to verify certificate: x509: certificate signed by unknown authority
+PS> kind load docker-image fraude-api:1.0 --name tp-mlops
+Image: "fraude-api:1.0" with ID "sha256:872309d6d90b20d47682fa5f7233e1def5856af58dcc9243d5d2027e789eadf6" not yet present on node "tp-mlops-control-plane", loading...
+
+=== Diagnostic du blocage kubectl (x509) ===
+kubectl Windows -> https://127.0.0.1:63526 : certificat presente Subject=CN=kube-apiserver, Issuer=CN=Avast Web/Mail Shield Untrusted Root
+(Avast Web Shield intercepte le TLS de tout processus Windows, curl.exe compris : SEC_E_UNTRUSTED_ROOT).
+CA attendue par kubeconfig : CN=kubernetes. Session non administrateur, pas de CLI Avast : configuration Avast non modifiable automatiquement.
+Solution retenue : kubectl execute dans un conteneur Linux (image kindest/node:v1.37.0) branche sur le reseau Docker 'kind',
+avec le kubeconfig interne (kind get kubeconfig --internal, server https://tp-mlops-control-plane:6443).
+Verification TLS complete conservee (CA du cluster + certificat client), Avast non modifie.
+
+PS> kubectl get nodes
+NAME                     STATUS   ROLES           AGE     VERSION
+tp-mlops-control-plane   Ready    control-plane   4m12s   v1.37.0
+PS> docker exec tp-mlops-control-plane crictl images | fraude
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/library/fraude-api                    1.0                  95324f267fc23       157MB

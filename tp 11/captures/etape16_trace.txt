@@ -1,0 +1,20 @@
+﻿--- application mobile (Expo web 8081) -> conteneur
+Controle de fraude Montant (MAD) Anciennete du compte (mois) Operations sur 24 h Operation de nuit Verifier Fraude probable Probabilite : 0.8899 modele 1.0.0 - ref. 355d845d
+--- site Django (8080) -> conteneur
+conteneur  -> Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 3465d021
+--- $ docker logs fraude-tp11
+INFO:     172.17.0.1:34280 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34288 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34304 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34318 - "OPTIONS /v1/predict HTTP/1.1" 400 Bad Request
+INFO:     172.17.0.1:34332 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:34332 - "POST /v1/predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:50706 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-24 21:37:20,695 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-24 21:37:25,099 INFO prediction id=246ce8cd version=1.0.0 proba=0.8899 duree_ms=44.9
+2026-12-24 21:37:34,218 INFO prediction id=355d845d version=1.0.0 proba=0.8899 duree_ms=31.2
+2026-12-24 21:37:36,346 INFO prediction id=3465d021 version=1.0.0 proba=0.8899 duree_ms=25.2

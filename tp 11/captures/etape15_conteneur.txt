@@ -1,0 +1,14 @@
+$ docker build -t fraude-api:tp11 .
+#12 unpacking to docker.io/library/fraude-api:tp11
+#12 unpacking to docker.io/library/fraude-api:tp11 3.9s done
+$ docker run -d --name fraude-tp11 -p 8000:8000 --env-file .env fraude-api:tp11
+f32fb2ebe467304e101bf44504b020841ecafcf0ba97bf3ce6d6a081424e06bf
+$ docker ps
+fraude-tp11  Up 6 seconds  0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+$ python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"246ce8cd"}
+$ python verifier_cors.py
+http://localhost:8081    -> 200  autorisee
+http://localhost:8082    -> 200  autorisee
+http://localhost:9999    -> 400  REFUSEE
